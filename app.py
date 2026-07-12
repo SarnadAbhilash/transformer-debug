@@ -112,6 +112,10 @@ def single_head_figure(attn, labels: list[str], layer: int, head: int) -> go.Fig
         )
     )
     _token_axis(fig, labels)
+    # square cells: an attention matrix is n×n and should look like it;
+    # shrink the x domain leftward so the matrix stays beside its row labels
+    fig.update_yaxes(scaleanchor="x", scaleratio=1)
+    fig.update_xaxes(constrain="domain", constraintoward="left")
     fig.update_layout(
         title=f"Layer {layer}, head {head} — query (rows) attending to key (columns)",
         template="plotly_white",
